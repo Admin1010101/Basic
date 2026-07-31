@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General English Test</title>
+<style>
+  :root{
+    --ink:#1c2431;
+    --ink-soft:#3c4658;
+    --paper:#fbfaf7;
+    --line:#dcd8cd;
+    --accent:#2f6f6b;
+    --accent-dark:#204d4a;
+    --accent-soft:#eef4f3;
+    --wrong:#a34b3f;
+    --gold:#b8862f;
+    --radius:12px;
+    font-family: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.05), transparent 42%),
+      radial-gradient(circle at 85% 90%, rgba(255,255,255,0.04), transparent 42%),
+      var(--ink);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:32px 16px 64px;
+  }
+  .sheet{
+    width:100%;
+    max-width:680px;
+    background:var(--paper);
+    border-radius:var(--radius);
+    box-shadow:0 30px 70px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.05);
+    overflow:hidden;
+    animation:riseIn .5s ease both;
+  }
+  @keyframes riseIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  header.masthead{
+    padding:28px 36px 22px;
+    border-bottom:2px solid var(--ink);
+    position:relative;
+    background:linear-gradient(180deg, rgba(184,134,47,0.06), transparent 70%);
+  }
+  header.masthead::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-2px; height:2px;
+    background:linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  .kicker{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  h1{ margin:0; font-size:30px; font-weight:600; letter-spacing:-0.01em; }
+  .sub{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:13.5px; color:var(--ink-soft); margin-top:6px;
+  }
+  main{ padding:32px 36px 36px; }
+
+  /* ---- Intake screen ---- */
+  .field{ margin-bottom:20px; }
+  label{
+    display:block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:6px;
+  }
+  input[type=text]{
+    width:100%; padding:12px 14px; font-size:16px; font-family:inherit;
+    border:1.5px solid var(--line); border-radius:8px; background:#fff; color:var(--ink);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type=text]:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,111,107,0.15); }
+
+  button{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight:600; font-size:14.5px; letter-spacing:.01em;
+    border:none; border-radius:8px; padding:13px 26px; cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  button:active{ transform:translateY(1px); }
+  .btn-primary{ background:var(--accent); color:#fff; box-shadow:0 6px 16px -6px rgba(47,111,107,0.55); }
+  .btn-primary:hover{ background:var(--accent-dark); }
+  .btn-primary:disabled{ background:#b9c4c2; box-shadow:none; cursor:not-allowed; }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border:1.5px solid var(--line); }
+  .btn-ghost:hover{ border-color:var(--ink-soft); }
+  .btn-text{ background:none; border:none; color:var(--ink-soft); text-decoration:underline; padding:6px 4px; font-size:12.5px; }
+
+  /* ---- Progress ---- */
+  .progress-row{
+    display:flex; align-items:center; gap:12px; margin-bottom:22px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .progress-track{ flex:1; height:6px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .progress-fill{
+    height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg, var(--accent), var(--gold));
+    transition:width .3s ease;
+  }
+  .progress-label{ font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+
+  /* ---- Question ---- */
+  .q-card{ animation:fadeSlide .28s ease both; }
+  @keyframes fadeSlide{ from{opacity:0; transform:translateX(6px);} to{opacity:1; transform:translateX(0);} }
+  .q-number{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin-bottom:8px;
+  }
+  .q-text{ font-size:19px; line-height:1.45; margin-bottom:20px; }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+  .option{
+    display:flex; align-items:center; gap:12px;
+    padding:13px 16px; border:1.5px solid var(--line); border-radius:9px; background:#fff;
+    cursor:pointer; font-size:15.5px;
+    transition:border-color .12s ease, background .12s ease, transform .1s ease;
+  }
+  .option:hover{ border-color:var(--accent); transform:translateX(2px); }
+  .option.selected{ border-color:var(--accent); background:var(--accent-soft); }
+  .option input{ accent-color:var(--accent); width:16px; height:16px; flex-shrink:0; }
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .nav-side{ display:flex; align-items:center; gap:14px; }
+
+  /* ---- Result ---- */
+  .score-hero{ text-align:center; padding:12px 0 8px; }
+  .score-num{ font-size:56px; font-weight:700; color:var(--accent-dark); line-height:1; }
+  .score-caption{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink-soft); margin-top:8px; font-size:14px; }
+  .save-status{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:14px;
+  }
+  .save-status.ok{ color:var(--accent-dark); }
+  .save-status.err{ color:var(--wrong); }
+  .hidden{ display:none !important; }
+  .banner{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:13px; background:#fbeceb; color:var(--wrong); border:1px solid #f0d2cf;
+    border-radius:8px; padding:12px 14px; margin-bottom:18px; text-align:center;
+  }
+  footer{
+    text-align:center; padding:14px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:11px; color:#8a9096;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="kicker">Internal Assessment</div>
+    <h1 id="pageTitle">Basic Trouble Shooting</h1>
+    <div class="sub" id="pageSub">25 questions · multiple choice</div>
+  </header>
+  <main>
+
+    <!-- SCREEN 1: intake -->
+    <section id="screen-intake">
+      <div id="intakeBanner"></div>
+      <div class="field">
+        <label for="empName">Full name</label>
+        <input type="text" id="empName" placeholder="e.g. Priya Sharma" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="empId">Employee ID</label>
+        <input type="text" id="empId" placeholder="e.g. EMP0421" autocomplete="off">
+      </div>
+      <button class="btn-primary" id="startBtn" style="width:100%;">Start test</button>
+    </section>
+
+    <!-- SCREEN 2: quiz -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">1 / 20</div>
+      </div>
+      <div class="q-card" id="qCard">
+        <div class="q-number" id="qNumber">Question 1</div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+      </div>
+      <div class="nav-row">
+        <div class="nav-side">
+          <button class="btn-ghost" id="prevBtn">Back</button>
+          <button class="btn-text hidden" id="submitEarlyBtn">Submit now</button>
+        </div>
+        <button class="btn-primary" id="nextBtn" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: result -->
+    <section id="screen-result" class="hidden">
+      <div class="score-hero">
+        <div class="score-num" id="scoreNum">0/25</div>
+        <div class="score-caption" id="scoreCaption">Great effort!</div>
+        <div class="save-status" id="saveStatus">Saving your result…</div>
+      </div>
+    </section>
+
+  </main>
+  <footer>Answers are recorded with your name and employee ID.</footer>
+</div>
+
+<script>
+/* ======================= CONFIG ======================= */
+// Paste the Google Apps Script Web App URL here after deploying (see README).
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4awqeMhJAEerFvfVZesZ-OuOqsi8RjUBXTCc_koRPI8DxiGjm6d_INV8FEzFCQ8k/exec";
+// Minimum number of questions a person must answer before "Submit now" appears.
+const MIN_QUESTIONS_TO_SUBMIT = 5;
+/* ======================================================= */
+
+const MASTER_QUESTIONS = [
+  
+  { q: "What is the primary function of an operating system (OS)?", options: ["To create documents.", "To manage hardware and software resources.", "To perform accounting calculations automatically.", "To clean virus infections automatically."], answer: 1 },
+  { q: "Which shortcut key is used to copy selected text or files in Windows?", options: ["Ctrl + X", "Ctrl + V", "Ctrl + C", "Ctrl + Z"], answer: 2 },
+  { q: "What does 'RAM' stand for?", options: ["Read Access Memory", "Random Access Memory", "Run Access Memory", "Rapid Action Memory"], answer: 1 },
+  { q: "Which shortcut key permanently deletes a file without sending it to the Recycle Bin in Windows?", options: ["Shift + Delete", "Ctrl + Delete", "Alt + Delete", "Tab + Delete"], answer: 0 },
+  { q: "What is the main purpose of the GUI (Graphical User Interface)?", options: ["To run scripts automatically.", "To allow users to interact with the OS using icons and menus.", "To increase CPU speed.", "To compress physical hard drives."], answer: 1 },
+  { q: "Which key combination opens the Windows Task Manager directly?", options: ["Ctrl + Alt + Delete", "Ctrl + Shift + Esc", "Win + R", "Alt + F4"], answer: 1 },
+  { q: "What file system is commonly used by modern Windows system drives?", options: ["FAT32", "ext4", "NTFS", "APFS"], answer: 2 },
+  { q: "Where are deleted files temporarily stored in Windows before permanent removal?", options: ["Control Panel", "Recycle Bin", "System32", "Taskbar"], answer: 1 },
+  { q: "Which tool in Windows allows you to view system hardware components and driver status?", options: ["Device Manager", "Disk Management", "Task Scheduler", "Resource Monitor"], answer: 0 },
+  { q: "What is the file extension of a standard Windows executable program?", options: [".sys", ".dll", ".exe", ".bat"], answer: 2 },
+  { q: "Which key renames a selected file or folder in Windows Explorer?", options: ["F1", "F2", "F5", "F12"], answer: 1 },
+  { q: "Which shortcut locks your Windows PC immediately?", options: ["Win + L", "Win + D", "Win + E", "Win + R"], answer: 0 },
+  { q: "What command opens the System Configuration utility in Windows Run dialog?", options: ["cmd", "msconfig", "services.msc", "regedit"], answer: 1 },
+  { q: "Which utility is used to consolidate fragmented files on a mechanical hard drive?", options: ["Disk Cleanup", "Defragment and Optimize Drives", "System Restore", "Chkdsk"], answer: 1 },
+  { q: "What does the shortcut Win + E open?", options: ["Settings", "File Explorer", "Edge Browser", "Task Manager"], answer: 1 },
+  { q: "Which feature in Windows compresses unused system files to save disk space?", options: ["BitLocker", "Storage Sense", "Disk Defragmenter", "System Restore"], answer: 1 },
+  { q: "Which Windows tool allows users to record their steps on screen to report an application issue?", options: ["Event Viewer", "Steps Recorder (psr.exe)", "Snipping Tool", "Task Manager"], answer: 1 },
+  { q: "Which key is used during startup on many legacy PCs to enter Safe Mode or Advanced Boot Options?", options: ["F2", "F8", "F10", "Esc"], answer: 1 },
+  { q: "What type of storage device has no moving parts?", options: ["HDD", "SSD", "Tape Drive", "Optical Disc"], answer: 1 },
+  { q: "Which shortcut key captures a screenshot of only the active window to the clipboard?", options: ["Print Screen", "Alt + Print Screen", "Win + Print Screen", "Ctrl + Print Screen"], answer: 1 },
+  { q: "What is the primary function of the Windows Clipboard?", options: ["To back up files to the cloud.", "To temporarily hold copied or cut data in memory.", "To log application errors.", "To manage print queues."], answer: 1 },
+  { q: "Which Windows tool manages print jobs currently waiting in queue?", options: ["Device Manager", "Print Management", "Task Scheduler", "Event Viewer"], answer: 1 },
+  { q: "What is the term for a temporary holding area in memory for quick data access?", options: ["Buffer", "Cache", "Registry", "Storage Pool"], answer: 1 },
+  { q: "Which Windows feature allows restoring system files and settings to an earlier point in time?", options: ["System Restore", "Windows Update", "File History", "BitLocker"], answer: 0 },
+  { q: "What command checks for corrupt system files and attempts to repair them in Windows?", options: ["chkdsk /f", "sfc /scannow", "diskpart", "taskkill"], answer: 1 },
+  { q: "What does BIOS stand for?", options: ["Basic Input Output System", "Binary Input Operating System", "Basic Internal Operating Software", "Bus Interface Operating System"], answer: 0 },
+  { q: "Which drive partition typically contains the Windows operating system installation?", options: ["A:\\", "C:\\", "D:\\", "E:\\"], answer: 1 },
+  { q: "What shortcut key creates a new folder in Windows File Explorer?", options: ["Ctrl + N", "Ctrl + Shift + N", "Alt + N", "Win + N"], answer: 1 },
+  { q: "Which Windows application is used to modify system services starting automatically?", options: ["devmgmt.msc", "services.msc", "eventvwr.msc", "diskmgmt.msc"], answer: 1 },
+  { q: "What does a yellow exclamation mark beside a device in Device Manager indicate?", options: ["Device is working properly.", "Driver issue or hardware conflict.", "Device is disabled by user.", "Device is disconnected physically."], answer: 1 },
+  { q: "Which shortcut closes the active window or application in Windows?", options: ["Alt + F4", "Ctrl + F4", "Shift + F4", "Win + F4"], answer: 0 },
+  { q: "What utility opens the Windows Registry Editor?", options: ["cmd", "regedit", "control", "gpedit.msc"], answer: 1 },
+  { q: "What is the standard maximum size limit for an individual file on a FAT32 file system?", options: ["2 GB", "4 GB", "8 GB", "16 GB"], answer: 1 },
+  { q: "Which Windows service manages installation, maintenance, and removal of software packaged as .msi files?", options: ["Windows Update", "Windows Installer", "Windows Modules Installer", "Application Experience"], answer: 1 },
+  { q: "What does the command chkdsk /f perform?", options: ["Clears the temporary files folder.", "Fixes errors on the specified disk partition.", "Defragments system memory.", "Clears local user password caches."], answer: 1 },
+  { q: "Which command-line utility in Windows allows command-driven disk partitioning operations?", options: ["diskpart", "fdisk", "format", "vol"], answer: 0 },
+  { q: "What is BitLocker used for in Windows Pro/Enterprise?", options: ["Antivirus scanning", "Full disk encryption", "Memory defragmentation", "Dynamic driver updating"], answer: 1 },
+  { q: "Which key toggles Full Screen mode in most desktop software applications?", options: ["F5", "F11", "F12", "Esc"], answer: 1 },
+  { q: "What extension is given to Windows Batch script files?", options: [".vbs", ".bat", ".ps1", ".cmd2"], answer: 1 },
+  { q: "Where are standard Windows Application crash logs logged?", options: ["Task Manager", "Event Viewer", "Device Manager", "Resource Monitor"], answer: 1 },
+  { q: "Which administrative tool displays hardware resource usage like CPU, RAM, Disk, and Network in real time?", options: ["Event Viewer", "Resource Monitor", "Device Manager", "Component Services"], answer: 1 },
+  { q: "What does 'POST' stand for during the computer startup process?", options: ["Power On Self Test", "Primary Operating System Test", "Pre-Operation System Transfer", "Program Optimization Start Task"], answer: 0 },
+  { q: "Which connector type is primarily used for modern digital video output to standard monitors?", options: ["VGA", "DisplayPort / HDMI", "PS/2", "Serial Port"], answer: 1 },
+  { q: "Which control panel item manages local user accounts and passwords in Windows?", options: ["System Properties", "User Accounts", "Administrative Tools", "Credential Manager"], answer: 1 },
+  { q: "What is the function of the command sfc /scannow?", options: ["Clears the application event logs.", "Scans integrity of protected system files and replaces corrupted ones.", "Deletes temporary browser history.", "Re-indexes the local search database."], answer: 1 },
+  { q: "Which command opens the Windows Local Group Policy Editor?", options: ["gpedit.msc", "secpol.msc", "sysdm.cpl", "compmgmt.msc"], answer: 0 },
+  { q: "What is the function of the Windows Pagefile (pagefile.sys)?", options: ["Holds temporary internet history files.", "Acts as virtual memory on disk when physical RAM is exhausted.", "Stores user login credentials securely.", "Stores system boot logs."], answer: 1 },
+  { q: "Which tool is used to manage partitions, initialize disks, and change drive letters?", options: ["Device Manager", "Disk Management", "Storage Spaces", "Task Scheduler"], answer: 1 },
+  { q: "What is the main advantage of 64-bit architecture over 32-bit architecture?", options: ["Lower power consumption", "Support for more than 4 GB of RAM", "Faster hard drive read speeds", "Built-in wireless capability"], answer: 1 },
+  { q: "Which utility provides a real-time detailed breakdown of processes and allows stopping frozen applications?", options: ["Device Manager", "Task Manager", "System Information", "Disk Cleanup"], answer: 1 },
+  { q: "In Microsoft Excel, what is the key functional difference between VLOOKUP and XLOOKUP?", options: ["VLOOKUP performs faster on large datasets than XLOOKUP.", "XLOOKUP can perform left-hand lookups and defaults to exact match without needing a column index number.", "VLOOKUP supports array outputs, whereas XLOOKUP only returns single cell values.", "XLOOKUP requires data to be sorted in ascending order before execution."], answer: 1 },
+  { q: "What does the formula =INDEX(A1:C10, MATCH('Target', A1:A10, 0), 3) do in Excel?", options: ["Returns the row number where 'Target' is located in range A1:A10.", "Returns the value in the 3rd column of range A1:C10 matching the row where 'Target' appears in column A.", "Searches range C1:C10 for 'Target' and returns the value 3 rows below it.", "Compares 3 criteria within range A1:C10 against 'Target'."], answer: 1 },
+  { q: "How does an Excel Array formula entered via CTRL + SHIFT + ENTER differ from standard formulas?", options: ["It runs on a separate CPU thread to process macros faster.", "It can perform multiple calculations on one or more items in an array and return single or multiple results.", "It restricts formula editing unless the sheet is unprotected.", "It forces values to evaluate as text strings rather than numbers."], answer: 1 },
+  { q: "In Excel Pivot Tables, what is a 'Calculated Field'?", options: ["A field created from external database queries only.", "A custom field that performs math operations on existing summary fields within the Pivot Table.", "A macro-driven column automatically created when formatting as a table.", "A field used exclusively for conditional formatting rules."], answer: 1 },
+  { q: "Which Power Query feature in Excel allows unpivoting cross-tabulated columns into structured rows?", options: ["Transpose Range", "Unpivot Columns", "Group By", "Merge Queries"], answer: 1 },
+  { q: "What is the primary operational effect of enabling 'Iterative Calculation' in Excel settings?", options: ["Prevents Excel from crashing on volatile functions.", "Allows Excel to evaluate circular references up to a set maximum number of times.", "Automatically calculates values across closed external workbooks.", "Speeds up multi-threaded calculation processes."], answer: 1 },
+  { q: "Which Excel function returns an array of unique values from a range or array?", options: ["=DISTINCT()", "=UNIQUE()", "=FILTER()", "=REMOVE DUPLICATES()"], answer: 1 },
+  { q: "What happens when you enclose a formula inside =INDIRECT() in Excel?", options: ["It converts relative references to absolute references permanently.", "It evaluates a text string specified as a reference and returns its contents.", "It hides the formula text from the formula bar.", "It evaluates equations dynamically without recalcs on sheet changes."], answer: 1 },
+  { q: "What is the structural difference between a 'Page Break' and a 'Section Break (Next Page)' in Microsoft Word?", options: ["Page breaks permit changing headers/footers and margins; section breaks do not.", "Section breaks allow independent page numbering, margins, and headers/footers for different parts of the document.", "Page breaks save document formatting into XML; section breaks do not.", "Section breaks can only be applied between different word files."], answer: 1 },
+  { q: "In Microsoft Word, what does the 'Styles' feature primarily accomplish beyond text formatting?", options: ["Automates spell checking across languages.", "Generates structural document maps, automatic Tables of Contents, and navigation hierarchy.", "Compresses embedded image resolutions for emailing.", "Protects selected paragraphs with password permissions."], answer: 1 },
+  { q: "What occurs when you enable 'Track Changes' and select 'Lock Tracking' in Microsoft Word?", options: ["Prevents users from viewing comments made by other reviewers.", "Requires a password to turn off Track Changes or accept/reject edits.", "Converts all track changes automatically to static footnotes.", "Disables editing for everyone except the document author."], answer: 1 },
+  { q: "How do field codes like { NUMPAGES } or { AUTHOR } get manually updated in a Word document?", options: ["Pressing Ctrl + Alt + U", "Selecting the field and pressing F9", "Saving and reopening the file twice", "Pressing Shift + F11"], answer: 1 },
+  { q: "When executing a Mail Merge in Word using an Excel spreadsheet as the source, what handles field insertion?", options: ["Macros", "Merge Fields (Alt + Shift + F)", "Master Document links", "Content Controls"], answer: 1 },
+  { q: "What is the function of the 'Master Document' feature in Microsoft Word?", options: ["Merges track changes from multiple editors automatically.", "Manages and combines multiple sub-documents into a single large work structure.", "Applies organization brand templates across all open files.", "Locks the primary file while allow sub-files to be edited."], answer: 1 },
+  { q: "In Adobe Acrobat Pro, what is the primary purpose of preflight verification?", options: ["Checking if a PDF file has digital rights management (DRM) protection enabled.", "Inspecting the document for print production errors like missing fonts, low resolution, or color profile issues.", "Optimizing loading times by stripping metadata.", "Scanning embedded JavaScript for malicious payloads."], answer: 1 },
+  { q: "What is a major structural difference between a standard PDF form created in Acrobat and an XFA form created in Adobe LiveCycle/AEM Designer?", options: ["Standard PDFs do not support text fields; XFA forms do.", "XFA forms use dynamic XML layouts that can change document flow and structure dynamically based on user data.", "Standard Acrobat PDF forms cannot execute JavaScript calculations.", "XFA forms can only be opened in web browsers."], answer: 1 },
+  { q: "In Adobe Photoshop, what distinguishes a 'Smart Object' layer from a standard raster layer?", options: ["Smart objects automatically remove background noise.", "Smart objects preserve source image content with all its original characteristics, enabling non-destructive editing.", "Smart objects cannot have layer masks applied to them.", "Smart objects compress file size by 50% without quality loss."], answer: 1 },
+  { q: "What does the 'Optimize PDF' tool in Adobe Acrobat Pro do when applying 'PDF Optimizer' settings?", options: ["Converts all PDF pages into editable Word documents.", "Allows downsampling of images, unembedding of unnecessary fonts, and clearing unneeded metadata.", "Automatically corrects grammar and spelling errors across PDF pages.", "Encrypts the PDF using 256-bit encryption automatically."], answer: 1 },
+  { q: "In Adobe Acrobat, what is the impact of applying a 'Redaction' tool vs. using a black highlight/drawing box?", options: ["Drawing a black box permanently deletes text; Redaction only hides it.", "Redaction permanently removes underlying data/pixels from the document file structure; black boxes only cover it visually.", "Redaction converts text to image; black boxes convert text to vector curves.", "Both perform the exact same security operation behind the scenes."], answer: 1 },
+  { q: "In Adobe Illustrator, what is the core utility of the 'Image Trace' engine?", options: ["Converting vector paths into raster pixels.", "Converting raster images (bitmaps) into editable vector paths.", "Exporting layers into PDF pages directly.", "Measuring dimension gaps between design objects."], answer: 1 },
+  { q: "What is the fundamental difference between an Outlook .pst file and an .ost file?", options: [".pst stores incoming mail; .ost stores sent items.", ".pst is an offline personal storage file created locally; .ost is an offline cache file synchronized with a mail server.", ".pst works on Mac OS; .ost works exclusively on Windows.", ".pst files cannot be encrypted; .ost files require BitLocker."], answer: 1 },
+  { q: "What issue typically occurs when an Outlook user's offline cached .ost file becomes corrupted?", options: ["The primary mail server permanently loses all historical email data.", "Outlook experiences sync errors, missing recent items, or hangs on loading profiles.", "The user's account password is automatically reset.", "Email contacts are sent duplicate emails automatically."], answer: 1 },
+  { q: "In Microsoft Outlook, how does 'Focused Inbox' categorize incoming email messages?", options: ["Using user-configured local rule filters only.", "Using machine learning algorithms analyzing sender importance, content, and past interaction patterns.", "Filtering exclusively based on whether the sender is in the user's contacts.", "Sorting emails strictly by domain extensions (.com vs .org)."], answer: 1 },
+  { q: "What Outlook command line switch forces the application to reset and rebuild client-side folder views?", options: ["outlook.exe /cleanviews", "outlook.exe /resetnavpane", "outlook.exe /safe", "outlook.exe /cleanprofile"], answer: 0 },
+  { q: "When an Outlook profile becomes corrupted, what is the cleanest administrative resolution?", options: ["Reinstalling the Windows Operating System.", "Creating a new Outlook Profile via Control Panel (Mail 32-bit) and setting it as default.", "Deleting all PST backup files.", "Disabling the Windows Event Log service."], answer: 1 },
+  { q: "What is the operational effect of 'AutoArchive' in Microsoft Outlook?", options: ["It permanently deletes emails older than a set threshold.", "It moves older items to an archive .pst file or designated storage location based on set criteria.", "It compresses email attachments into .zip files automatically.", "It forwards old messages to a backup email address."], answer: 1 },
+  { q: "What built-in Outlook diagnostic command-line switch opens Outlook with all third-party add-ins disabled?", options: ["outlook.exe /noins", "outlook.exe /safe", "outlook.exe /disableaddins", "outlook.exe /cleanrules"], answer: 1 },
+  { q: "What occurs when an Outlook user reaches the maximum default file size limit of a .pst file (50 GB)?", options: ["Outlook automatically deletes the oldest emails to make room.", "Outlook prompts errors when sending/receiving new mail and prevents further writes to the file.", "The .pst file converts automatically into an .ost file.", "Windows forces an immediate computer reboot."], answer: 1 },
+  { q: "How does an explicit 'Delegate Access' permission differ from simple 'Folder Sharing' in Outlook?", options: ["Delegate access allows another user to send emails on your behalf ('Send on Behalf of'); folder sharing only grants view/edit access to folders.", "Folder sharing allows sending emails on behalf of the user; delegate access does not.", "Delegate access works only for Calendars, whereas Folder Sharing applies to all mail items.", "Folder sharing requires domain administrator rights; delegate access does not."], answer: 0 },
+  { q: "In Microsoft Outlook, what occurs when the local Auto-Complete nickname cache (.NK2 or AutoStream) becomes corrupted?", options: ["Users cannot open attached files.", "Email addresses stop auto-suggesting in the 'To' line when typing a recipient's name.", "Incoming emails fail to trigger desktop alert notifications.", "Signature blocks fail to attach to new messages."], answer: 1 },
+  { q: "Scenario: A user reports that a critical desktop application crashes immediately upon launch with an error referencing 0xc0000005 (Access Violation). Event Viewer indicates the faulting module is ntdll.dll. Which troubleshooting approach is MOST effective for isolating this issue?", options: ["Reinstalling the Windows operating system immediately.", "Testing the application in a clean boot environment or under a fresh user profile to isolate DLL injection, corrupt reg keys, or security software interference.", "Increasing virtual memory (paging file size) on the C drive.", "Running sfc /scannow on secondary storage drives."], answer: 1 },
+  { q: "Scenario: An enterprise desktop app relies on specific legacy Java (JRE) settings. After an automated patch, the app fails to start, displaying 'Java Runtime Environment not found'. System environment variables show JAVA_HOME pointing correctly. What is the MOST probable root cause?", options: ["The system's page file was modified during the patch process.", "A 64-bit JRE update updated the path, but the legacy application is a 32-bit binary expecting a 32-bit JRE path or registry keys under HKLM\\SOFTWARE\\WOW6432Node.", "The application executable lost its Administrator execution rights.", "The system's page file corrupted Java caching files."], answer: 1 },
+  { q: "Scenario: A user opens a 100 MB Excel file stored locally. The application hangs at 'Processing (4 Cores)' for over 10 minutes. Opening other local files works instantly. What troubleshooting step best identifies the structural root cause inside the workbook?", options: ["Clearing the system TEMP folder.", "Opening Excel in Safe Mode (excel /safe), disabling hardware graphics acceleration, and inspecting for excessive volatile formulas, broken external links, or bloated conditional formatting.", "Changing the display scaling settings in Windows.", "Updating the motherboard BIOS."], answer: 1 },
+  { q: "Scenario: A desktop application fails to save configuration preferences and resets to defaults every time it closes. Event Viewer shows Access Denied writing to HKLM\\Software\\VendorApp. What is the underlying cause and permanent fix?", options: ["Hard drive space is full; free up space on C drive.", "Standard user accounts lack write access to HKEY_LOCAL_MACHINE; store user configs under HKEY_CURRENT_USER or %AppData%.", "The Windows Update service is disabled.", "The computer lacks a dedicated graphics processing unit."], answer: 1 },
+  { q: "Scenario: An accounting application fails during launch, throwing an error: 'Database file locked by another process'. What tool and method will identify the exact hanging process holding the lock?", options: ["Open Resource Monitor -> CPU tab -> search for the file handle under Associated Handles.", "Run sfc /scannow in Command Prompt.", "Open Device Manager and scan for hardware changes.", "Restart the Windows Print Spooler service."], answer: 0 },
+  { q: "Scenario: Multiple users report that a specialized PDF viewer application freezes whenever they attempt to print documents to a specific physical printer, whereas printing to 'Microsoft Print to PDF' works instantly. What is the root cause and resolution?", options: ["PDF files are corrupted; convert them using an online tool.", "The printer driver installed on client machines is corrupt or incompatible; switch to a Universal driver or enable 'Print as Image'.", "The network printer lacks sufficient paper in the primary tray.", "The client PCs are running out of physical RAM."], answer: 1 },
+  { q: "Scenario: A line-of-business app fails to run on a newly imaged 64-bit Windows PC, complaining that MSVCR100.dll is missing. What is the appropriate fix?", options: ["Manually download MSVCR100.dll from a random web forum and drop it into System32.", "Install the correct Microsoft Visual C++ 2010 Redistributable Package matching the application's bitness.", "Reformat the workstation drive to FAT32.", "Upgrade physical RAM from 8 GB to 16 GB."], answer: 1 },
+  { q: "Scenario: A user's desktop app suddenly fails to render graphical elements after a silent background auto-update. What administrative troubleshooting step isolates graphics rendering engine failures?", options: ["Clearing browser history and restarting the PC.", "Launching the application with a Command Line switch disabling GPU hardware acceleration (e.g., --disable-gpu or app-specific registry key).", "Rolling back system sound card drivers.", "Reinstalling print drivers."], answer: 1 },
+  { q: "Scenario: An application fails intermittently for random users, writing 'DLL Load Failed: Entry Point Not Found' in the event log. What system diagnostic tool best tracks down which exact DLL is being incorrectly loaded at runtime?", options: ["Task Manager", "Process Monitor (ProcMon) using filters for Process Name and Path ending with .dll", "Windows Memory Diagnostic", "Disk Cleanup utility"], answer: 1 },
+  { q: "Scenario: A client application crashes whenever a virtual desktop user disconnects and reconnects to their session. The crash log points to DirectX rendering failure. What is the primary cause of this behavior?", options: ["The user's password expired while disconnected.", "Disconnecting/reconnecting changes the session display adapter handle dynamically, breaking hardware GPU acceleration initialized by the app.", "Desktop shortcut icons were rearranged.", "System temporary files accumulated during the session pause."], answer: 1 },
+  { q: "Scenario: A desktop application using an embedded SQLite database file on a shared drive experiences frequent database lock errors and file corruption when multiple users open it. Why is this setup causing failures?", options: ["SQLite requires Windows Server 2022 to function.", "SQLite relies on local file locking mechanisms (byte-range locks) which fail reliably when concurrent remote processes write across network shares.", "SQLite only supports single-character database queries.", "Shared drives automatically convert SQLite files into read-only media."], answer: 1 },
+  { q: "Scenario: A user reports that an application crashes every time they click the 'Save File' dialog. Other applications can save files without issue. What is the most probable cause specific to that application?", options: ["The physical hard drive has failed completely.", "Shell extension handlers added by third-party software hooking into the application's native File Dialog thread are crashing the process.", "The keyboard layout is set to a non-English language.", "The monitor resolution is set too high for the dialog box."], answer: 1 },
+  { q: "Scenario: A financial desktop application crashes when processing large datasets, producing an 'Out of Memory' error on a workstation with 64 GB of physical RAM installed. System logs show memory consumption never exceeds 2 GB. Why is this happening?", options: ["The workstation's RAM modules are defective.", "The application is compiled as a 32-bit architecture process, limiting its virtual address space allocation to 2 GB (or 4 GB with LAA flag), regardless of physical RAM installed.", "Windows Pagefile is disabled completely.", "The application requires a dedicated workstation GPU to utilize system RAM."], answer: 1 },
+  { q: "Scenario: A custom corporate application fails to start and throws an error: 'Assembly dependency validation failed - Strong Name signature verification failed.' What has likely occurred?", options: ["The machine lost power during boot.", "An application DLL file was modified, corrupted, re-compiled without the correct private key, or tampered with after signing.", "The Windows license key on the workstation expired.", "The user's password was changed recently."], answer: 1 },
+  { q: "Scenario: An enterprise software package deployed via MSI fails background installation on target PCs with Error Code 1603. What does this generic error code signify, and how do you find the specific cause?", options: ["Error 1603 means disk full; delete user files.", "Error 1603 is a fatal installation error; you must inspect the detailed verbose MSI installation log (msiexec /i package.msi /L*V log.txt) for the specific failing action.", "Error 1603 indicates insufficient RAM; upgrade hardware.", "Error 1603 means the OS is missing basic graphics drivers."], answer: 1 },
+  { q: "Scenario: An internal application works when launched directly by an Administrator account, but fails with 'Write Error: C:\\Program Files\\App\\config.ini' under a Standard User account. What is the proper enterprise application support fix?", options: ["Grant standard users Full Control over the entire C:\\ drive.", "Modify application settings to store user configuration data in %AppData% or grant modify permissions specifically to that application's subfolder under ProgramData.", "Turn off User Account Control (UAC) permanently across the enterprise.", "Disable the Windows Installer service."], answer: 1 },
+  { q: "Scenario: An application support team notices that a Windows background service crashes every night precisely at 02:00 AM (Event ID 7031). What tool/method is most appropriate to determine the root cause?", options: ["Reinstalling the service executable daily at 01:50 AM.", "Checking Windows Task Scheduler for overlapping jobs running at 02:00 AM, and attaching a post-mortem debugger (like ProcDump / WinDbg) to capture memory dumps upon crash.", "Disabling Windows Event Log service.", "Increasing the system pagefile size to maximum."], answer: 1 },
+  { q: "Scenario: An application crashes on startup with the error 'Side-by-Side Configuration Incorrect'. What does this error indicate?", options: ["The graphics card driver is out of date.", "The application manifest specifies C++ runtime dependencies/assemblies that are missing or corrupted in the WinSxS store.", "Dual monitors are connected improperly.", "System time is out of sync."], answer: 1 },
+  { q: "Scenario: A Java-based enterprise application crashes with java.lang.OutOfMemoryError: Java heap space. What configuration change directly addresses this issue?", options: ["Increasing the physical RAM of the graphics card.", "Increasing the maximum Java heap size parameter (-Xmx) in the application's startup arguments or configuration environment variables.", "Clearing the browser cache directory.", "Setting the execution compatibility mode to Windows 8."], answer: 1 },
+  { q: "Scenario: An application deployment fails because an older version of the software cannot be uninstalled, returning an error that 'The installer package could not be opened'. What tool can cleanly resolve broken MSI registry registration entries?", options: ["Windows Program Install and Uninstall troubleshooter (Microsoft Install CleanUp equivalent).", "Disk Cleanup.", "Task Manager Process Tree Killer.", "Device Manager Driver Rollback."], answer: 0 }
+];
+
+/* ---------- helpers ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Build a fresh, shuffled copy of the question bank: question order shuffled,
+// AND each question's own option order shuffled (with the answer index remapped).
+function buildShuffledQuestions(){
+  const questionOrder = shuffle(MASTER_QUESTIONS);
+  return questionOrder.map(item => {
+    const optionOrder = shuffle(item.options.map((opt, idx) => ({ opt, idx })));
+    const newOptions = optionOrder.map(o => o.opt);
+    const newAnswer = optionOrder.findIndex(o => o.idx === item.answer);
+    return { q: item.q, options: newOptions, answer: newAnswer };
+  });
+}
+
+let QUESTIONS = [];
+let current = 0;
+let selections = [];
+let empName = "", empId = "";
+
+const screenIntake = document.getElementById('screen-intake');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+const startBtn = document.getElementById('startBtn');
+const intakeBanner = document.getElementById('intakeBanner');
+
+startBtn.addEventListener('click', () => {
+  empName = document.getElementById('empName').value.trim();
+  empId = document.getElementById('empId').value.trim();
+  intakeBanner.innerHTML = "";
+  if (!empName || !empId) {
+    alert("Please enter both your name and employee ID.");
+    return;
+  }
+
+  startBtn.disabled = true;
+  startBtn.textContent = "Checking employee ID…";
+
+  checkEmpIdExists(empId, (exists) => {
+    startBtn.disabled = false;
+    startBtn.textContent = "Start test";
+    if (exists) {
+      intakeBanner.innerHTML = '<div class="banner">This employee ID has already submitted the test. Each ID may only be used once.</div>';
+      return;
+    }
+    beginQuiz();
+  });
+});
+
+function beginQuiz(){
+  QUESTIONS = buildShuffledQuestions();
+  selections = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  screenIntake.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  renderQuestion();
+}
+
+// JSONP check — avoids CORS issues with reading a GET response from Apps Script.
+function checkEmpIdExists(empIdToCheck, cb){
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf("PASTE_YOUR") === 0) {
+    // Not connected yet — skip the duplicate check so testing/dev still works.
+    cb(false);
+    return;
+  }
+  const callbackName = 'jsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+  const script = document.createElement('script');
+  let settled = false;
+
+  const cleanup = () => {
+    delete window[callbackName];
+    if (script.parentNode) script.parentNode.removeChild(script);
+  };
+
+  window[callbackName] = (data) => {
+    settled = true;
+    cleanup();
+    cb(!!(data && data.exists));
+  };
+
+  script.onerror = () => {
+    if (!settled) { cleanup(); cb(false); } // fail open — don't block submission on a network hiccup
+  };
+
+  script.src = `${SCRIPT_URL}?callback=${callbackName}&empId=${encodeURIComponent(empIdToCheck)}`;
+  document.body.appendChild(script);
+
+  // Safety timeout in case the callback never fires.
+  setTimeout(() => { if (!settled) { settled = true; cleanup(); cb(false); } }, 6000);
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[current];
+  document.getElementById('qNumber').textContent = `Question ${current+1}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('progressLabel').textContent = `${current+1} / ${QUESTIONS.length}`;
+  document.getElementById('progressFill').style.width = `${((current)/QUESTIONS.length)*100}%`;
+
+  const qCard = document.getElementById('qCard');
+  qCard.style.animation = 'none';
+  void qCard.offsetWidth;
+  qCard.style.animation = '';
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = "";
+  item.options.forEach((opt, i) => {
+    const label = document.createElement('label');
+    label.className = 'option' + (selections[current] === i ? ' selected' : '');
+    label.innerHTML = `<input type="radio" name="opt" ${selections[current]===i?'checked':''}> <span>${opt}</span>`;
+    label.addEventListener('click', () => {
+      selections[current] = i;
+      renderQuestion();
+    });
+    optsWrap.appendChild(label);
+  });
+
+  document.getElementById('prevBtn').style.visibility = current === 0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = selections[current] === null;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? 'Submit test' : 'Next';
+
+  const answeredCount = selections.filter(s => s !== null).length;
+  const submitEarlyBtn = document.getElementById('submitEarlyBtn');
+  if (answeredCount >= MIN_QUESTIONS_TO_SUBMIT && current < QUESTIONS.length - 1) {
+    submitEarlyBtn.classList.remove('hidden');
+  } else {
+    submitEarlyBtn.classList.add('hidden');
+  }
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (current > 0) { current--; renderQuestion(); }
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (selections[current] === null) return;
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+});
+
+document.getElementById('submitEarlyBtn').addEventListener('click', () => {
+  const answeredCount = selections.filter(s => s !== null).length;
+  if (answeredCount < MIN_QUESTIONS_TO_SUBMIT) return;
+  if (confirm(`You've answered ${answeredCount} of ${QUESTIONS.length} questions. Submit now?`)) {
+    finishTest();
+  }
+});
+
+function finishTest(){
+  screenQuiz.classList.add('hidden');
+  screenResult.classList.remove('hidden');
+
+  let score = 0;
+  QUESTIONS.forEach((item, i) => {
+    if (selections[i] === item.answer) score++;
+  });
+
+  document.getElementById('scoreNum').textContent = `${score}/${QUESTIONS.length}`;
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  const caption = document.getElementById('scoreCaption');
+  caption.textContent = pct >= 80 ? "Excellent work!" : pct >= 60 ? "Good effort." : "Keep practicing.";
+
+  submitResult(score);
+}
+
+function submitResult(score){
+  const statusEl = document.getElementById('saveStatus');
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf("PASTE_YOUR") === 0) {
+    statusEl.textContent = "Result not saved — app not yet connected to Google Sheets.";
+    statusEl.classList.add('err');
+    return;
+  }
+  const payload = {
+    name: empName,
+    empId: empId,
+    score: score,
+    total: QUESTIONS.length,
+    percent: Math.round((score / QUESTIONS.length) * 100),
+    timestamp: new Date().toISOString()
+  };
+  statusEl.textContent = "Saving your result…";
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors", // Apps Script web apps don't return CORS headers to fetch()
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    // With no-cors we can't read the response, so we optimistically confirm.
+    statusEl.textContent = "Result saved.";
+    statusEl.classList.add('ok');
+  }).catch(() => {
+    statusEl.textContent = "Could not save result — check your connection and try again.";
+    statusEl.classList.add('err');
+  });
+}
+</script>
+</body>
+</html>
